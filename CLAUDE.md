@@ -113,3 +113,4 @@ npx shadcn@latest add <name>   # shadcn/ui 컴포넌트를 src/components/ui/ �
 - 주석은 "무엇"이 아니라 "왜"를 남긴다 — 기존 주석처럼 Next.js 16의 함정이나 라이브러리 제약을 설명하는 밀도를 따른다.
 - import 경로는 `@/*` 별칭을 쓴다 (`./src/*`로 매핑).
 - `AGENTS.md`는 `next dev`가 자동으로 다시 써넣는 파일이다. diff에서 지워도 다시 생기므로 변경분과 함께 커밋한다.
+- PR 본문은 `.github/pull_request_template.md`의 절을 채워 쓴다. `gh pr create --body`로 만들면 템플릿이 자동으로 들어가지 않는다.
