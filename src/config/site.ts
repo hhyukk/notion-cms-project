@@ -17,7 +17,7 @@ type NavItem<T extends string = string> = {
 };
 
 const mainNav: NavItem<Route>[] = [
-  { title: "홈", href: "/" },
+  { title: "자료", href: "/" },
   { title: "컴포넌트", href: "/components" },
   { title: "문의", href: "/contact" },
 ];
@@ -29,7 +29,7 @@ const mainNav: NavItem<Route>[] = [
 export const siteConfig = {
   name: "Next Starter",
   description:
-    "Next.js 16 App Router · TypeScript · Tailwind CSS v4 · shadcn/ui 기반 스타터킷",
+    "검증된 학습 자료를 분야·난이도·형태·가격으로 찾아보는 큐레이션 목록입니다.",
   url: productionUrl ? `https://${productionUrl}` : "http://localhost:3000",
   mainNav,
   links: {
