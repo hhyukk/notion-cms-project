@@ -10,7 +10,7 @@ export const contactSchema = z.object({
     .min(2, { error: "이름은 2자 이상 입력해 주세요." })
     .max(40, { error: "이름은 40자를 넘을 수 없습니다." }),
   email: z.email({ error: "올바른 이메일 형식이 아닙니다." }),
-  topic: z.enum(["general", "bug", "feature"], {
+  topic: z.enum(["broken-link", "correction", "general"], {
     error: "문의 유형을 선택해 주세요.",
   }),
   message: z
@@ -27,7 +27,7 @@ export type ContactInput = z.infer<typeof contactSchema>;
 /** Select 옵션. value는 스키마의 enum과 타입으로 묶여 있어 오타가 나면 컴파일에서 걸린다. */
 export const CONTACT_TOPICS: { value: ContactInput["topic"]; label: string }[] =
   [
+    { value: "broken-link", label: "링크 오류 신고" },
+    { value: "correction", label: "자료 수정 요청" },
     { value: "general", label: "일반 문의" },
-    { value: "bug", label: "버그 신고" },
-    { value: "feature", label: "기능 제안" },
   ];
