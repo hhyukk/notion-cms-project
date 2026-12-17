@@ -20,7 +20,6 @@ const mainNav: NavItem<Route>[] = [
   { title: "홈", href: "/" },
   { title: "컴포넌트", href: "/components" },
   { title: "문의", href: "/contact" },
-  { title: "로그인", href: "/login" },
 ];
 
 /**
