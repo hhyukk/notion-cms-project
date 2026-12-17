@@ -17,11 +17,14 @@ type NavItem<T extends string = string> = {
 };
 
 const mainNav: NavItem<Route>[] = [
-  { title: "홈", href: "/" },
-  { title: "컴포넌트", href: "/components" },
+  { title: "자료", href: "/" },
   { title: "문의", href: "/contact" },
-  { title: "로그인", href: "/login" },
 ];
+
+/** 푸터가 읽는다. 내부 경로는 mainNav와 같은 이유로 Route로 둔다. */
+const links: { contact: Route } = {
+  contact: "/contact",
+};
 
 /**
  * 네비게이션과 사이트 메타데이터의 단일 출처.
@@ -30,12 +33,8 @@ const mainNav: NavItem<Route>[] = [
 export const siteConfig = {
   name: "Next Starter",
   description:
-    "Next.js 16 App Router · TypeScript · Tailwind CSS v4 · shadcn/ui 기반 스타터킷",
+    "검증된 학습 자료를 분야·난이도·형태·가격으로 찾아보는 큐레이션 목록입니다.",
   url: productionUrl ? `https://${productionUrl}` : "http://localhost:3000",
   mainNav,
-  links: {
-    docs: "https://nextjs.org/docs",
-    tailwind: "https://tailwindcss.com/docs",
-    shadcn: "https://ui.shadcn.com",
-  },
+  links,
 };

@@ -81,7 +81,6 @@ npx shadcn@latest add <name>   # shadcn/ui 컴포넌트를 src/components/ui/ �
 
 `src/config/site.ts`의 `siteConfig`가 사이트 이름·설명·URL·`mainNav`를 소유한다. 헤더(`main-nav.tsx`), 모바일 드로어(`mobile-nav.tsx`), 푸터(`site-footer.tsx`)가 모두 이 객체를 읽으므로 **내비게이션 링크는 여기서만 고친다.**
 
-- 알려진 예외: `src/app/page.tsx`의 히어로 CTA 두 개는 경로를 하드코딩한다. 건드릴 때는 `siteConfig`와 맞춘다.
 - 활성 링크 판정은 `src/lib/utils.ts`의 `isActivePath`(경로 세그먼트 경계 반영)를 재사용한다.
 - 루트 레이아웃 `metadata.title`에 `template: "%s | ${siteConfig.name}"`이 있으므로 **하위 페이지는 `title`에 문자열만 넣는다** (`title: "문의"` → `문의 | Next Starter`).
 - `metadataBase`가 `siteConfig.url`로 설정돼 있다. 없어도 빌드는 실패하지 않는다(로컬 빌드에서는 OG 이미지 경고만). 상대 경로 OG 이미지는 localhost(Vercel에서는 프로덕션 도메인) 주소로, canonical은 상대 경로 그대로 나간다. 번들 문서(`generate-metadata.md`)는 빌드 오류라고 적지만 16.4.6의 실제 동작은 다르다.
@@ -114,3 +113,4 @@ npx shadcn@latest add <name>   # shadcn/ui 컴포넌트를 src/components/ui/ �
 - 주석은 "무엇"이 아니라 "왜"를 남긴다 — 기존 주석처럼 Next.js 16의 함정이나 라이브러리 제약을 설명하는 밀도를 따른다.
 - import 경로는 `@/*` 별칭을 쓴다 (`./src/*`로 매핑).
 - `AGENTS.md`는 `next dev`가 자동으로 다시 써넣는 파일이다. diff에서 지워도 다시 생기므로 변경분과 함께 커밋한다.
+- PR 본문은 `.github/pull_request_template.md`의 절을 채워 쓴다. `gh pr create --body`로 만들면 템플릿이 자동으로 들어가지 않는다.
