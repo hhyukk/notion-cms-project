@@ -18,7 +18,6 @@ type NavItem<T extends string = string> = {
 
 const mainNav: NavItem<Route>[] = [
   { title: "자료", href: "/" },
-  { title: "컴포넌트", href: "/components" },
   { title: "문의", href: "/contact" },
 ];
 
