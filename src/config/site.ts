@@ -21,6 +21,11 @@ const mainNav: NavItem<Route>[] = [
   { title: "문의", href: "/contact" },
 ];
 
+/** 푸터가 읽는다. 내부 경로는 mainNav와 같은 이유로 Route로 둔다. */
+const links: { contact: Route } = {
+  contact: "/contact",
+};
+
 /**
  * 네비게이션과 사이트 메타데이터의 단일 출처.
  * 헤더·모바일 드로어·푸터가 모두 이 객체를 읽으므로 링크는 여기서만 고친다.
@@ -31,9 +36,5 @@ export const siteConfig = {
     "검증된 학습 자료를 분야·난이도·형태·가격으로 찾아보는 큐레이션 목록입니다.",
   url: productionUrl ? `https://${productionUrl}` : "http://localhost:3000",
   mainNav,
-  links: {
-    docs: "https://nextjs.org/docs",
-    tailwind: "https://tailwindcss.com/docs",
-    shadcn: "https://ui.shadcn.com",
-  },
+  links,
 };
